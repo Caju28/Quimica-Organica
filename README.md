@@ -24,8 +24,8 @@ As funcionalidades do quiz serão definidas posteriormente.
 
 ## Autoria e uso educativo
 
-Projeto escolar do 3º ano do ensino médio, ECIT Manoel Lisboa de Moura, 2026.
+Projeto escolar da turma 3° ano C - Informática, ECIT Manoel Lisboa de Moura, 2026.
 
 Desenvolvido por Caio Guilherme Freitas dos Santos e Ana Júlia Ramos dos Santos.
 
-Os materiais originais são disponibilizados para fins educativos e não comerciais, com atribuição. Materiais de terceiros mantêm os respectivos direitos e condições de uso. As referências e os créditos dos materiais podem ser consultados na página `#fontes` da aplicação.
+Os materiais originais deste projeto podem ser utilizados para fins educativos e não comerciais, com a indicação dos créditos. As fontes e os créditos dos materiais complementares estão disponíveis na página de referências. Consulte a página `#fontes` da aplicação.
