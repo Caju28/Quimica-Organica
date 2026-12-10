@@ -24,7 +24,10 @@ jobs:
           node-version: "22"
       - run: npm install
       - run: npm run lint
-      - run: npm run build:pages
+      - name: Validate root build (Vercel)
+        run: npm run build
+      - name: Build for GitHub Pages
+        run: npm run build:pages
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
