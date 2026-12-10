@@ -14,6 +14,34 @@ export const lessons = [
 				"worked": "Exemplo: glicose (C₆H₁₂O₆), celulose e polietileno têm estruturas carbônicas diferentes."
 			},
 			{
+				"heading": "Postulados de Couper-Kekulé",
+				"body": "No século XIX, os trabalhos de August Kekulé e Archibald Scott Couper ajudaram a estabelecer a teoria estrutural dos compostos de carbono. Na apresentação escolar, três postulados resumem essa contribuição: tetravalência, equivalência das quatro valências e capacidade de ligação entre átomos de carbono.",
+				"detail": "O primeiro explica a formação de quatro ligações covalentes nas moléculas neutras usuais. O segundo explica por que não existem quatro clorometanos diferentes ao substituir um único H do metano por Cl. O terceiro explica a formação de cadeias, anéis e ramificações. Os postulados são princípios históricos: a geometria e a natureza das ligações são explicadas com mais detalhe por modelos posteriores.",
+				"formula": "CH₄ · CH₃Cl · CH₃–CH₂–CH₃",
+				"worked": "Associe cada exemplo ao postulado: metano (tetravalência), clorometano (equivalência) e propano (catenação)."
+			},
+			{
+				"heading": "Primeiro postulado: tetravalência",
+				"body": "O carbono tem número atômico 6, com distribuição eletrônica 1s² 2s² 2p² no estado fundamental e quatro elétrons na camada de valência. Em compostos orgânicos neutros comuns, sua valência é quatro. A soma das ordens de ligação deve ser quatro: quatro simples; duas simples e uma dupla; duas duplas; ou uma simples e uma tripla.",
+				"detail": "No metano as quatro ligações são simples. No metanal, H₂C=O, o carbono estabelece duas ligações simples com H e uma dupla com O. No CO₂, que não é classificado como orgânico, o carbono tem duas duplas. No etino, cada carbono tem uma tripla e uma simples. A tetravalência não significa obrigatoriamente quatro átomos ligados.",
+				"formula": "CH₄: 1+1+1+1 · H₂C=O: 1+1+2 · O=C=O: 2+2 · HC≡CH: 1+3",
+				"worked": "Para CH₂=CH₂, cada C tem ordem total 4, mas somente três átomos vizinhos."
+			},
+			{
+				"heading": "Segundo postulado: equivalência das valências",
+				"body": "As quatro valências do carbono são equivalentes no modelo estrutural de Kekulé. No metano, a geometria tetraédrica torna os quatro hidrogênios equivalentes: substituir qualquer um deles por cloro produz a mesma substância, o clorometano.",
+				"detail": "Desenhar o Cl acima, abaixo, à esquerda ou à direita de C no papel não cria quatro isômeros. A molécula pode ser girada no espaço sem alterar sua identidade. Isso não significa que todas as ligações de uma molécula complexa tenham a mesma energia ou comprimento; a equivalência refere-se às valências no contexto do postulado.",
+				"formula": "CH₄ → CH₃Cl (um único produto estrutural)",
+				"worked": "Compare dois desenhos do clorometano com Cl em posições diferentes no papel: ambos representam a mesma conectividade."
+			},
+			{
+				"heading": "Terceiro postulado: formação de cadeias",
+				"body": "A catenação é a capacidade de átomos de um elemento ligarem-se uns aos outros. O carbono forma ligações C–C relativamente estáveis e pode construir esqueletos de diferentes tamanhos, com ramificações e ciclos. Ligações duplas ou triplas também podem participar dessas cadeias.",
+				"detail": "A possibilidade de conectar os mesmos elementos de diferentes maneiras explica a diversidade dos compostos orgânicos. O butano e o 2-metilpropano, por exemplo, têm quatro carbonos e dez hidrogênios, mas possuem esqueletos distintos. Essa ideia prepara o estudo da isomeria.",
+				"formula": "CH₃–CH₂–CH₂–CH₃ / CH₃–CH(CH₃)–CH₃",
+				"worked": "O terceiro postulado explica tanto a existência de cadeias longas quanto a possibilidade de ramificá-las."
+			},
+			{
 				"heading": "Tetravalência e ligações covalentes",
 				"body": "Em moléculas orgânicas neutras comuns, o carbono completa quatro ligações covalentes. Uma ligação simples conta como uma, uma dupla como duas e uma tripla como três. O metano, CH₄, possui quatro ligações simples; o eteno possui uma dupla entre dois carbonos.",
 				"formula": "CH₄ · CH₂=CH₂ · HC≡CH",
@@ -61,6 +89,20 @@ export const lessons = [
 				"detail": "No eteno, há uma ligação sigma e uma pi entre os carbonos e quatro ligações sigma C–H. No etino, há uma sigma e duas pi entre os carbonos e duas sigma C–H. O número total de ligações sigma e pi depende de todas as ligações da molécula.",
 				"formula": "Simples: σ · dupla: σ + π · tripla: σ + 2π",
 				"worked": "Eteno: 5 σ e 1 π; etino: 3 σ e 2 π. Não conte uma dupla como duas ligações sigma."
+			},
+			{
+				"heading": "Fórmula eletrônica de Lewis, plana, condensada e espacial",
+				"body": "A fórmula de Lewis representa os elétrons de valência por pontos ou pares e as ligações por pares compartilhados. A fórmula estrutural plana explicita ligações e átomos. A condensada agrupa H junto aos carbonos; a fórmula em linhas omite os símbolos de C e os H ligados a C. A fórmula espacial usa perspectiva para mostrar a geometria tridimensional.",
+				"detail": "Considere o butan-1-ol: sua fórmula molecular C₄H₁₀O informa apenas as quantidades; a condensada CH₃CH₂CH₂CH₂OH indica a sequência; o desenho em linhas apresenta quatro carbonos em zigue-zague e OH na extremidade. O desenho espacial ainda informa a orientação das ligações. Em Lewis, o oxigênio neutro de um álcool tem dois pares de elétrons não ligantes.",
+				"formula": "C₄H₁₀O = CH₃–CH₂–CH₂–CH₂–OH",
+				"worked": "Conte os quatro carbonos e os dez H, incluindo o H da hidroxila."
+			},
+			{
+				"heading": "Hibridização e contagem de ligações",
+				"body": "No modelo escolar, um carbono sp³ possui quatro regiões de ligação e geometria tetraédrica. O sp² possui três regiões e geometria trigonal plana; o sp possui duas regiões e geometria linear. Uma dupla ou tripla conta como uma região espacial, embora tenha ordem de ligação maior.",
+				"detail": "Em CH₃–CH=CH–C≡CH, o primeiro C é sp³, o segundo e o terceiro são sp² e os dois últimos são sp. A cadeia tem uma ligação dupla e uma tripla: uma ligação pi na dupla e duas na tripla. Todas as ligações entre pares de átomos incluem uma sigma.",
+				"formula": "sp³: 109,5° · sp²: 120° · sp: 180°",
+				"worked": "Na molécula indicada, existem 3 ligações π; cada carbono da dupla possui três regiões de ligação."
 			}
 		],
 		"daily": "O etanol e os carboidratos são exemplos de substâncias orgânicas presentes no cotidiano.",
@@ -114,7 +156,10 @@ export const lessons = [
 		"miniIds": [
 			2,
 			3,
-			14
+			14,
+			46,
+			47,
+			48
 		]
 	},
 	{
@@ -178,7 +223,35 @@ export const lessons = [
 				"body": "O grau de um carbono depende de quantos outros carbonos estão diretamente ligados a ele, não da quantidade de ligações ou de hidrogênios. Em um anel de ciclohexano não substituído, cada carbono está ligado aos dois vizinhos do anel e é secundário.",
 				"detail": "Em CH₂=CH–CH₃, o carbono da extremidade da dupla tem apenas um vizinho carbônico, o carbono central possui dois e o CH₃ final possui um. Em C(CH₃)₄, o carbono central tem quatro vizinhos, e os quatro carbonos dos grupos metil são primários.",
 				"formula": "Propeno: 2 primários e 1 secundário",
-				"worked": "Metano não possui vizinhos carbônicos; não force a classificação em primário. Conte os vizinhos, não a ordem das ligações."
+				"worked": "Metano não possui vizinhos carbônicos; algumas apostilas o agrupam com primários. Veja a convenção adotada pelo professor. Conte os vizinhos, não a ordem das ligações."
+			},
+			{
+				"heading": "Cadeias aromáticas: quantidade de anéis",
+				"body": "As cadeias aromáticas podem conter um único anel benzênico (mononucleares, também chamadas mononucleadas) ou mais de um (polinucleares). O benzeno e o metilbenzeno, chamado tolueno, possuem um anel. O bifenilo possui dois anéis ligados por uma ligação simples; o naftaleno possui dois anéis fundidos.",
+				"detail": "Em anéis fundidos ou condensados, dois anéis compartilham átomos e uma ligação; em anéis isolados, não compartilham átomos. Essa classificação escolar ajuda a interpretar estruturas com mais de um ciclo. Não confunda a quantidade de anéis com o número de substituintes: um metil ligado ao benzeno não é um segundo anel.",
+				"formula": "Benzeno C₆H₆ · tolueno C₇H₈ · bifenilo C₁₂H₁₀ · naftaleno C₁₀H₈",
+				"worked": "Benzeno e tolueno: mononucleares. Bifenilo: polinuclear de anéis isolados. Naftaleno: polinuclear de anéis fundidos."
+			},
+			{
+				"heading": "Homocíclicas, heterocíclicas e cadeias mistas",
+				"body": "Um anel homocíclico possui somente átomos de carbono no ciclo. Um anel heterocíclico possui pelo menos um heteroátomo no próprio ciclo. A piridina é um exemplo de anel aromático heterocíclico, pois contém nitrogênio. O fenol possui um anel carbônico com OH ligado externamente; o oxigênio não faz parte do ciclo.",
+				"detail": "Cadeias mistas combinam anel e trecho aberto carbônico. O etilbenzeno, por exemplo, tem anel benzênico e grupo etil. Em moléculas com diferentes regiões, indique qual porção está sendo classificada quando necessário. A presença de um átomo de O fora do anel não o torna heterocíclico.",
+				"formula": "Fenol: anel homocíclico · piridina: anel heterocíclico",
+				"worked": "Classifique o anel pelo conjunto dos átomos que realmente formam o ciclo."
+			},
+			{
+				"heading": "Classificação em exercícios com fórmulas em linhas",
+				"body": "Em fórmulas em linhas, as ramificações aparecem como segmentos que saem do esqueleto principal. Uma cadeia normal pode ser desenhada em zigue-zague sem ser ramificada. Para saber se há ramificação, procure um carbono conectado a três ou quatro outros carbonos na cadeia aberta.",
+				"detail": "Para verificar a saturação, examine apenas ligações entre carbonos; para a natureza, procure heteroátomos intercalados. A molécula H₂O não é cadeia carbônica, porque não contém carbono. Um exemplo correto de cadeia saturada é o etano, CH₃–CH₃.",
+				"formula": "CH₃–CH₂–CH₃ (normal, saturada, homogênea)",
+				"worked": "Em CH₃–CH(CH₃)–O–CH₃, há ramificação? O C ligado ao O tem apenas dois vizinhos carbônicos; a classificação escolar pode depender da convenção adotada para a cadeia principal. Prefira exemplos inequívocos, como 2-metilbutano."
+			},
+			{
+				"heading": "Carbono primário: convenções de livros didáticos",
+				"body": "A definição mais usada classifica como primário um carbono diretamente ligado a um outro carbono; secundário, terciário e quaternário ligam-se a dois, três e quatro, respectivamente. Algumas apostilas escolares incluem também carbonos sem vizinhos carbônicos na categoria primária. O metano é o caso em que essa diferença de convenção aparece.",
+				"detail": "Em exercícios, siga a convenção definida no enunciado ou pelo professor. Para moléculas com cadeias C–C, a contagem de vizinhos não é controversa. No 2,2-dimetilbutano, existem quatro carbonos primários, um secundário e um quaternário.",
+				"formula": "CH₃–C(CH₃)₂–CH₂–CH₃",
+				"worked": "O C central tem quatro vizinhos; o CH₂ tem dois; os quatro CH₃ têm um vizinho cada."
 			}
 		],
 		"daily": "Óleos vegetais contêm cadeias de ácidos graxos que podem apresentar ligações duplas entre carbonos.",
@@ -233,7 +306,10 @@ export const lessons = [
 		"miniIds": [
 			16,
 			18,
-			31
+			31,
+			49,
+			50,
+			51
 		]
 	},
 	{
@@ -291,6 +367,34 @@ export const lessons = [
 				"detail": "Entre isômeros de alcanos, uma cadeia mais ramificada geralmente tem menor ponto de ebulição do que a cadeia normal de mesma fórmula molecular. Essas diferenças ajudam a compreender por que o petróleo é separado em frações com diferentes faixas de ebulição.",
 				"formula": "Metano: −161,5 °C · etano: −88,6 °C · propano: −42,1 °C (1 atm, valores aproximados)",
 				"worked": "A série mostra uma tendência, não uma relação linear. Não confunda temperatura de ebulição com a temperatura em que a substância queima."
+			},
+			{
+				"heading": "Ciclanos, ciclenos e alcadienos",
+				"body": "Ciclanos (cicloalcanos) apresentam um anel e apenas ligações simples; ciclenos (cicloalcenos) apresentam um anel com uma dupla. Alcadienos são cadeias abertas com duas duplas. Cada anel ou dupla reduz em dois o número de hidrogênios em relação ao alcano acíclico correspondente; cada tripla reduz em quatro.",
+				"detail": "As fórmulas CₙH₂ₙ e CₙH₂ₙ₋₂ só valem para as famílias nas condições indicadas. Um cicloalceno monocíclico com uma dupla, um alcadieno acíclico com duas duplas e um alcino acíclico com uma tripla podem compartilhar CₙH₂ₙ₋₂. A fórmula molecular sozinha não determina a família.",
+				"formula": "Cicloalcano: CₙH₂ₙ · cicloalceno: CₙH₂ₙ₋₂ · alcadieno: CₙH₂ₙ₋₂",
+				"worked": "C₄H₆ pode representar but-1-ino, buta-1,3-dieno ou ciclobuteno."
+			},
+			{
+				"heading": "Nomenclatura de ciclos e aromáticos",
+				"body": "Para nomear um hidrocarboneto cíclico simples, acrescente ciclo- ao nome correspondente ao número de carbonos e à insaturação: ciclopropano, ciclobutano, ciclohexano e ciclohexeno. Se houver ramificações, numere de forma a respeitar as posições de insaturações e substituintes.",
+				"detail": "Nos derivados simples do benzeno, um grupo metil produz metilbenzeno (tolueno). Dois metis produzem dimetilbenzenos: 1,2 (orto), 1,3 (meta) e 1,4 (para). As posições são relativas aos carbonos do anel. A nomenclatura de aromáticos complexos fica fora desta aula.",
+				"formula": "ciclo + hex + ano → ciclohexano · 1,2-dimetilbenzeno",
+				"worked": "Orto = vizinhos; meta = um carbono entre eles; para = posições opostas no anel benzênico."
+			},
+			{
+				"heading": "Nomenclatura com mais de uma insaturação",
+				"body": "Quando existem duas duplas, use a indicação dieno; três duplas, trieno. Numere a cadeia para dar o menor conjunto de localizadores às ligações múltiplas. O nome deve indicar onde cada ligação começa. Para os exemplos escolares, a cadeia principal deve incluir as insaturações relevantes.",
+				"detail": "CH₂=CH–CH=CH₂ tem quatro carbonos e duplas iniciando em 1 e 3, portanto buta-1,3-dieno. CH₂=CH–CH₂–CH=CH₂ tem cinco carbonos e duplas em 1 e 4, penta-1,4-dieno. Não confunda os números dos carbonos com a quantidade de ligações duplas.",
+				"formula": "buta-1,3-dieno · penta-1,4-dieno",
+				"worked": "Em CH₂=CH–CH=CH–CH₃, a numeração correta dá penta-1,3-dieno."
+			},
+			{
+				"heading": "Prefixos e sequência de resolução",
+				"body": "Para cadeias mais longas, os prefixos undec e dodec indicam onze e doze carbonos. O nome deve ser montado na ordem: cadeia principal, localizadores, substituintes, tipo de ligação e terminação. O quadro de prefixos é um apoio, não substitui a análise da estrutura.",
+				"detail": "Considere CH₃–CH(CH₃)–CH=CH–CH₃. A cadeia principal tem cinco C, a dupla deve receber o localizador 2 quando numerada da direita, e o metil fica no carbono 4. Nome: 4-metilpent-2-eno. Dar prioridade à ramificação resultaria em um localizador inadequado para a dupla.",
+				"formula": "undec = 11 · dodec = 12 · 4-metilpent-2-eno",
+				"worked": "Numere nos dois sentidos e compare primeiro as posições da dupla."
 			}
 		],
 		"daily": "O polietileno, usado em embalagens, é produzido a partir de unidades de eteno.",
@@ -344,7 +448,10 @@ export const lessons = [
 		"miniIds": [
 			7,
 			19,
-			33
+			33,
+			52,
+			53,
+			54
 		]
 	},
 	{
@@ -430,6 +537,34 @@ export const lessons = [
 				"detail": "O etanol é miscível em água, enquanto álcoois de cadeia muito mais longa tendem a ser menos solúveis. A diferença resulta do equilíbrio entre a hidroxila polar e a região carbônica pouco polar. A presença de oxigênio, isoladamente, não garante que uma substância seja muito solúvel.",
 				"formula": "CH₃CH₂OH (etanol) versus CH₃(CH₂)₇OH (octan-1-ol)",
 				"worked": "As propriedades dependem da molécula inteira, não de um único átomo. Identifique tanto o grupo funcional quanto o comprimento da cadeia."
+			},
+			{
+				"heading": "Nomenclatura das funções oxigenadas",
+				"body": "Em exemplos simples, a cadeia principal contém o grupo funcional e é numerada para que ele receba a posição adequada. Álcoois usam -ol, aldeídos -al, cetonas -ona e ácidos carboxílicos a forma ácido ...oico. Nos aldeídos e ácidos monofuncionais acíclicos, a carbonila terminal faz parte da cadeia e ocupa a posição 1.",
+				"detail": "O propan-2-ol possui OH no carbono 2; o butan-2-ona (também escrito butanona em exemplos sem ambiguidade) possui carbonila no carbono 2. O etanal tem dois carbonos, contando o carbono de CHO. O ácido propanoico possui três carbonos, contando o da carboxila.",
+				"formula": "CH₃CH(OH)CH₃ · CH₃COCH₂CH₃ · CH₃CHO · CH₃CH₂COOH",
+				"worked": "Identifique a função antes de escolher o sufixo. Conte o carbono do grupo funcional quando ele fizer parte da cadeia."
+			},
+			{
+				"heading": "Éteres e ésteres: como formar os nomes",
+				"body": "Éteres simples podem receber nomes do tipo alcóxi + alcano: CH₃–O–CH₂CH₃ é metoxietano. O grupo menor é tratado como alcóxi no exemplo. Ésteres têm nomes do tipo alcanoato de alquila: a parte com carbonila fornece o alcanoato e o grupo ligado ao oxigênio fornece o segundo nome.",
+				"detail": "CH₃COOCH₂CH₃ é etanoato de etila: dois carbonos na parte que contém a carbonila, dois na parte ligada ao O. HCOOCH₃ é metanoato de metila. O éter não possui carbonila diretamente ligada ao oxigênio central; o éster possui.",
+				"formula": "CH₃–O–CH₂CH₃ → metoxietano · CH₃–COO–CH₂CH₃ → etanoato de etila",
+				"worked": "Compare R–O–R′ com R–C(=O)–O–R′. A presença de C=O distingue os dois."
+			},
+			{
+				"heading": "Aminas e amidas: primárias, secundárias e terciárias",
+				"body": "A classificação das aminas depende de quantos grupos carbônicos estão ligados diretamente ao N: um nas primárias, dois nas secundárias e três nas terciárias. Metilamina, dimetilamina e trimetilamina ilustram essa sequência. Essa classificação não depende do grau do carbono.",
+				"detail": "Amidas apresentam C(=O)–N e podem ter H ou grupos carbônicos ligados ao N. Compare etanamida, CH₃CONH₂, com N-metiletanamida, CH₃CONHCH₃. O prefixo N- indica substituição diretamente no nitrogênio. A amida não se torna uma amina apenas porque o N tem um grupo carbônico adicional.",
+				"formula": "R–NH₂ · R–NH–R′ · R–N(R′)–R″ · R–CONH₂",
+				"worked": "Localize a carbonila adjacente ao N para distinguir amida de amina."
+			},
+			{
+				"heading": "Haletos, nitrilas e nitrocompostos: reconhecimento e nomes",
+				"body": "Haletos orgânicos possuem um halogênio ligado diretamente ao carbono, identificado por fluoro-, cloro-, bromo- ou iodo- na nomenclatura. O cloro ligado a um anel é um substituinte do anel. Nitrilas possuem C≡N, cujo carbono faz parte da cadeia principal quando a nitrila é a função principal. Nitrocompostos apresentam o grupo –NO₂.",
+				"detail": "CH₃CHClCH₃ é 2-cloropropano; C₆H₅Cl é clorobenzeno; CH₃C≡N é etanonitrila; CH₃NO₂ é nitrometano. Não confunda o grupo nitro com uma amina: suas conexões com os átomos de oxigênio são diferentes.",
+				"formula": "R–X · R–C≡N · R–NO₂",
+				"worked": "Para identificar nitrila, procure a tripla entre C e N, não apenas a presença de nitrogênio."
 			}
 		],
 		"daily": "O ácido cítrico das frutas tem grupos carboxila; o etanol de produtos de higiene tem hidroxila.",
@@ -519,7 +654,10 @@ export const lessons = [
 		"miniIds": [
 			8,
 			22,
-			40
+			40,
+			55,
+			56,
+			57
 		]
 	},
 	{
@@ -577,6 +715,27 @@ export const lessons = [
 				"detail": "Etanol e metoximetano compartilham C₂H₆O. O etanol possui OH e pode formar ligações de hidrogênio entre suas moléculas; o metoximetano não possui OH. Em condições próximas de 1 atm, o etanol ferve perto de 78 °C e o metoximetano perto de −25 °C.",
 				"formula": "C₂H₆O: álcool ou éter",
 				"worked": "A mesma fórmula não implica propriedades idênticas. Use o grupo funcional para explicar as diferenças."
+			},
+			{
+				"heading": "Roteiro de decisão para isomeria plana",
+				"body": "Comece verificando se as duas fórmulas moleculares são iguais. Em seguida, compare as funções. Se forem diferentes, pode ser isomeria de função, ou tautomeria quando as formas se interconvertem em equilíbrio. Se forem iguais, compare o esqueleto, a posição das insaturações e dos grupos e a distribuição dos carbonos ao redor de heteroátomos.",
+				"detail": "A presença de heteroátomo não basta para determinar compensação. Propan-1-ol e propan-2-ol possuem O, mas são isômeros de posição. Dois éteres com distribuição carbônica diferente em torno de O podem ser isômeros de compensação. A existência de enol também não é, isoladamente, prova de tautomeria: é preciso haver relação de equilíbrio.",
+				"formula": "Função diferente? · Esqueleto diferente? · Posição diferente? · Distribuição diferente?",
+				"worked": "CH₃CH₂OCH₂CH₃ e CH₃OCH₂CH₂CH₃: mesma função, distribuição 2+2 e 1+3 → metameria."
+			},
+			{
+				"heading": "Posição de substituintes aromáticos",
+				"body": "O anel benzênico pode ter dois substituintes em posições relativas diferentes. Com dois grupos metil, obtêm-se 1,2-dimetilbenzeno, 1,3-dimetilbenzeno e 1,4-dimetilbenzeno, também chamados orto-, meta- e para-xileno. Os três possuem C₈H₁₀.",
+				"detail": "O mesmo raciocínio vale para outros pares de substituintes. Se apenas a posição no anel muda, mantendo a mesma fórmula e os grupos, trata-se de isomeria de posição. Girar o anel no papel não altera as posições relativas.",
+				"formula": "orto (1,2) · meta (1,3) · para (1,4)",
+				"worked": "Compare os intervalos entre os grupos ao longo do anel, e não a orientação do desenho."
+			},
+			{
+				"heading": "Tautomeria aldeído-enol e cetona-enol",
+				"body": "A tautomeria ceto-enólica envolve interconversão entre uma forma com carbonila e uma forma com OH ligado a um carbono da dupla. As duas formas mantêm a fórmula molecular, mas diferem na conectividade e nas ordens das ligações. O equilíbrio não significa necessariamente quantidades iguais das duas formas.",
+				"detail": "Para o exemplo do etanal, CH₃–CHO, a forma enólica é CH₂=CH–OH. Para a propanona, CH₃–CO–CH₃, a forma enólica correspondente é CH₂=C(OH)–CH₃. Não confunda um enol com um álcool cuja hidroxila está em carbono saturado.",
+				"formula": "CH₃CHO ⇌ CH₂=CHOH · CH₃COCH₃ ⇌ CH₂=C(OH)CH₃",
+				"worked": "Compare a quantidade de C, H e O em cada par antes de classificar."
 			}
 		],
 		"daily": "Etanol e metoximetano têm a mesma fórmula molecular, mas propriedades físicas distintas.",
@@ -631,7 +790,10 @@ export const lessons = [
 		"miniIds": [
 			24,
 			25,
-			36
+			36,
+			58,
+			59,
+			60
 		]
 	},
 	{
@@ -682,6 +844,27 @@ export const lessons = [
 				"detail": "Em cadeias de ácidos graxos, uma dupla cis geralmente produz uma curvatura mais acentuada do que uma dupla trans. Isso pode afetar o empacotamento das cadeias. O exemplo serve para compreender estrutura e propriedades, não para estabelecer uma regra absoluta de todas as substâncias.",
 				"formula": "Cis: grupos de referência do mesmo lado · trans: lados opostos",
 				"worked": "Cis/trans são configurações espaciais, não funções orgânicas. Compare a orientação de grupos de referência."
+			},
+			{
+				"heading": "Isomeria cis/trans em 1,2-dicloroeteno",
+				"body": "No 1,2-dicloroeteno, cada carbono da dupla tem dois grupos diferentes, H e Cl. Na configuração cis, os dois Cl ficam do mesmo lado da dupla; na configuração trans, em lados opostos. A ligação dupla impede a rotação livre que transformaria uma configuração na outra.",
+				"detail": "O mesmo raciocínio vale para o but-2-eno, comparando os grupos CH₃. Já o 1,1-dicloroeteno não apresenta essa isomeria, pois um carbono da dupla tem dois Cl e o outro dois H. O número de átomos de cloro na fórmula não basta para concluir.",
+				"formula": "CHCl=CHCl (cis/trans) · CH₂=CCl₂ (não apresenta)",
+				"worked": "Observe os dois grupos de cada carbono separadamente."
+			},
+			{
+				"heading": "Relação entre cis/trans e E/Z",
+				"body": "Cis e trans são termos úteis quando existe um par de grupos de referência iguais que pode ser comparado. Em nomenclatura E/Z, comparam-se os grupos de maior prioridade em cada carbono da dupla. Z significa que os prioritários estão do mesmo lado e E, que estão em lados opostos.",
+				"detail": "Nos exemplos simples de 1,2-dicloroeteno, Cl tem prioridade sobre H, então cis corresponde a Z e trans a E. Essa correspondência não é uma regra universal para qualquer alceno. Quando os grupos são todos diferentes, cis/trans pode ser inadequado; E/Z é a nomenclatura apropriada. Não é preciso memorizar todas as regras de prioridade nesta etapa.",
+				"formula": "1,2-dicloroeteno: cis = Z · trans = E",
+				"worked": "No exemplo, compare Cl com H em cada lado; o cloro tem maior número atômico."
+			},
+			{
+				"heading": "Cis/trans em anéis: faces do ciclo",
+				"body": "Em cadeias cíclicas, a existência de um anel impede que os substituintes troquem livremente de face. Em um ciclo com dois carbonos substituídos, pode haver grupos na mesma face (cis) ou em faces opostas (trans), desde que a estrutura permita configurações distintas.",
+				"detail": "No 1,2-dimetilciclopropano, duas cunhas cheias representam metilas voltadas para a mesma face; uma cunha cheia e uma tracejada representam faces opostas. A mudança de perspectiva do desenho não altera a relação cis/trans. Não se exige que toda cadeia fechada seja saturada para que alguma região apresente isomeria geométrica.",
+				"formula": "cis-1,2-dimetilciclopropano · trans-1,2-dimetilciclopropano",
+				"worked": "Compare as duas cunhas, não a posição esquerda/direita dos substituintes na folha."
 			}
 		],
 		"daily": "A geometria das ligações duplas em ácidos graxos influencia a forma das cadeias e propriedades físicas das gorduras.",
@@ -735,7 +918,10 @@ export const lessons = [
 		"miniIds": [
 			11,
 			26,
-			37
+			37,
+			61,
+			62,
+			63
 		]
 	},
 	{
@@ -793,6 +979,34 @@ export const lessons = [
 				"detail": "Sistemas biológicos contêm estruturas quirais, de modo que moléculas de mesma conectividade, mas orientações espaciais diferentes, podem interagir de forma distinta. Não é necessário estudar a nomenclatura R/S ou mecanismos de interação para reconhecer essa ideia básica.",
 				"formula": "Alanina: CH₃–CH(NH₂)–COOH · glicina: NH₂–CH₂–COOH",
 				"worked": "Alanina: centro quiral; glicina: dois H no carbono central. O critério de quatro grupos diferentes é aplicado a cada carbono analisado."
+			},
+			{
+				"heading": "Luz polarizada e atividade óptica",
+				"body": "A luz comum contém oscilações do campo elétrico em diferentes direções perpendiculares à propagação. Um polarizador permite obter luz linearmente polarizada, em que a oscilação tem uma direção definida. Uma amostra opticamente ativa pode girar o plano dessa polarização.",
+				"detail": "Em condições idênticas, os enantiômeros puros de um par desviam a luz em sentidos opostos, com magnitudes iguais. O dextrógiro é indicado por (+) e o levógiro por (−). O sinal é experimental e não pode ser obtido apenas contando carbonos quirais ou observando uma fórmula em papel.",
+				"formula": "(+) dextrógiro · (−) levógiro",
+				"worked": "Dois enantiômeros puros com rotações +20° e −20° nas mesmas condições apresentam magnitudes iguais."
+			},
+			{
+				"heading": "Mistura racêmica e compensação óptica",
+				"body": "Uma mistura racêmica contém quantidades iguais dos dois enantiômeros. Como os desvios individuais são opostos e de mesma magnitude, a rotação óptica líquida é nula nas mesmas condições. Isso é compensação externa: as moléculas continuam sendo quirais.",
+				"detail": "Uma molécula meso, por outro lado, possui centros estereogênicos, mas é aquiral por sua simetria. Ela não deve ser confundida com uma mistura racêmica, que contém duas formas diferentes. Para o ensino médio, basta entender essa diferença sem aprofundar a nomenclatura de múltiplos centros.",
+				"formula": "50% (+) + 50% (−) → rotação líquida nula",
+				"worked": "Mistura racêmica é mistura; composto meso é uma única forma molecular aquiral."
+			},
+			{
+				"heading": "Número de estereoisômeros e limites de 2ⁿ",
+				"body": "Para uma estrutura com n centros quirais independentes, sem simetrias que reduzam a quantidade, o número máximo de estereoisômeros é 2ⁿ. Um centro quiral permite dois enantiômeros; dois centros independentes permitem até quatro estereoisômeros. Quando existe simetria interna, podem ocorrer menos formas.",
+				"detail": "O ácido tartárico é um exemplo clássico em que dois centros estereogênicos dão três estereoisômeros distintos, incluindo uma forma meso. Portanto, não aplique 2ⁿ como igualdade automática. O número de pares de enantiômeros e de misturas racêmicas também depende das formas existentes; não corresponde ao número de carbonos inativos.",
+				"formula": "n = 1 → até 2 · n = 2 → até 4 · n = 3 → até 8",
+				"worked": "Em questões com um único centro quiral simples, existem duas configurações enantioméricas. Com dois ou mais, verifique se o enunciado exclui simetria."
+			},
+			{
+				"heading": "Como encontrar todos os carbonos quirais",
+				"body": "Analise um carbono de cada vez. Descarte os carbonos de CH₃, CH₂, de duplas e triplas nos exemplos escolares usuais: eles não apresentam quatro grupos diferentes em geometria tetraédrica. Nos carbonos CH, compare o H e os três outros ligantes; em carbonos sem H, compare os quatro grupos.",
+				"detail": "Em CH₃–CH(OH)–CH(Cl)–CH₃, os carbonos 2 e 3 possuem quatro grupos diferentes. No C2 há H, OH, CH₃ e CH(Cl)CH₃; no C3 há H, Cl, CH₃ e CH(OH)CH₃. O objetivo é listar os ligantes completos, não apenas localizar CH ou um grupo OH.",
+				"formula": "CH₃–CH(OH)–CH(Cl)–CH₃: C2 e C3 são centros quirais",
+				"worked": "Uma estrutura CH₃–CH(OH)–CH₃ não tem centro quiral, pois o carbono central tem dois grupos metil."
 			}
 		],
 		"daily": "Moléculas quirais são comuns em sistemas biológicos; aminoácidos e açúcares apresentam exemplos importantes.",
@@ -846,7 +1060,10 @@ export const lessons = [
 		"miniIds": [
 			12,
 			27,
-			38
+			38,
+			64,
+			65,
+			66
 		]
 	}
 ] as const

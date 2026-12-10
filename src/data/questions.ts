@@ -586,5 +586,278 @@ export const questions: Question[] = [
 			"Aldeído e amina"
 		],
 		"explanation": "NH₂ está ligado a carbono saturado e COOH é carboxila."
+	},
+	{
+		"id": 46,
+		"level": "facil",
+		"prompt": "Qual postulado explica a capacidade de o carbono formar cadeias?",
+		"correct": "Terceiro postulado: catenação",
+		"options": [
+			"Terceiro postulado: catenação",
+			"Primeiro postulado: tetravalência",
+			"Segundo postulado: equivalência",
+			"Lei da conservação das massas"
+		],
+		"explanation": "A catenação é a capacidade de estabelecer ligações entre átomos de carbono."
+	},
+	{
+		"id": 47,
+		"level": "medio",
+		"prompt": "Por que substituir qualquer H do metano por Cl produz um único clorometano?",
+		"correct": "As quatro valências do carbono são equivalentes nesse modelo",
+		"options": [
+			"As quatro valências do carbono são equivalentes nesse modelo",
+			"Cada H tem massa diferente",
+			"O metano é planar",
+			"O carbono faz três ligações"
+		],
+		"explanation": "Os quatro H do metano são equivalentes na estrutura tetraédrica."
+	},
+	{
+		"id": 48,
+		"level": "dificil",
+		"prompt": "Quantas ligações sigma e pi há no etino, HC≡CH?",
+		"correct": "3 sigma e 2 pi",
+		"options": [
+			"3 sigma e 2 pi",
+			"2 sigma e 3 pi",
+			"5 sigma e 0 pi",
+			"1 sigma e 4 pi"
+		],
+		"explanation": "Há duas sigma C–H e uma sigma e duas pi na tripla C≡C."
+	},
+	{
+		"id": 49,
+		"level": "facil",
+		"prompt": "Qual composto possui anel aromático mononuclear?",
+		"correct": "Benzeno",
+		"options": [
+			"Benzeno",
+			"Naftaleno",
+			"Bifenilo",
+			"Propano"
+		],
+		"explanation": "Benzeno possui um anel aromático."
+	},
+	{
+		"id": 50,
+		"level": "medio",
+		"prompt": "O oxigênio do fenol faz parte do anel?",
+		"correct": "Não, o OH está ligado externamente",
+		"options": [
+			"Não, o OH está ligado externamente",
+			"Sim, substitui um carbono do anel",
+			"Sim, forma outro anel",
+			"O fenol não possui oxigênio"
+		],
+		"explanation": "O anel benzênico do fenol contém apenas carbonos."
+	},
+	{
+		"id": 51,
+		"level": "dificil",
+		"prompt": "Qual é a diferença entre bifenilo e naftaleno?",
+		"correct": "Bifenilo tem anéis isolados; naftaleno tem anéis fundidos",
+		"options": [
+			"Bifenilo tem anéis isolados; naftaleno tem anéis fundidos",
+			"Ambos têm um único anel",
+			"Bifenilo é um álcool",
+			"Naftaleno não é aromático"
+		],
+		"explanation": "Os anéis do naftaleno compartilham dois carbonos e uma ligação."
+	},
+	{
+		"id": 52,
+		"level": "facil",
+		"prompt": "Qual família possui duas duplas em cadeia aberta?",
+		"correct": "Alcadieno",
+		"options": [
+			"Alcadieno",
+			"Alcano",
+			"Ciclano",
+			"Alcino"
+		],
+		"explanation": "O termo dieno indica duas ligações duplas."
+	},
+	{
+		"id": 53,
+		"level": "medio",
+		"prompt": "Qual é o nome de CH₂=CH–CH=CH₂?",
+		"correct": "Buta-1,3-dieno",
+		"options": [
+			"Buta-1,3-dieno",
+			"But-2-eno",
+			"Butano",
+			"But-1-ino"
+		],
+		"explanation": "Há quatro carbonos e duplas nas posições 1 e 3."
+	},
+	{
+		"id": 54,
+		"level": "dificil",
+		"prompt": "Qual nome corresponde a CH₃–CH(CH₃)–CH=CH–CH₃?",
+		"correct": "4-metilpent-2-eno",
+		"options": [
+			"4-metilpent-2-eno",
+			"2-metilpent-3-eno",
+			"2-metilpentano",
+			"3-metilpent-2-eno"
+		],
+		"explanation": "Numere dando à dupla o menor localizador."
+	},
+	{
+		"id": 55,
+		"level": "facil",
+		"prompt": "Qual sufixo indica um aldeído simples?",
+		"correct": "-al",
+		"options": [
+			"-al",
+			"-ol",
+			"-ona",
+			"-oico"
+		],
+		"explanation": "Aldeídos simples recebem a terminação -al."
+	},
+	{
+		"id": 56,
+		"level": "medio",
+		"prompt": "Qual é o nome de CH₃COOCH₂CH₃?",
+		"correct": "Etanoato de etila",
+		"options": [
+			"Etanoato de etila",
+			"Metoxietano",
+			"Ácido butanoico",
+			"Butan-2-ona"
+		],
+		"explanation": "A parte da carbonila tem dois C e o grupo ligado ao O é etila."
+	},
+	{
+		"id": 57,
+		"level": "dificil",
+		"prompt": "Qual função possui um N diretamente ligado a C=O?",
+		"correct": "Amida",
+		"options": [
+			"Amida",
+			"Amina",
+			"Nitrila",
+			"Nitrocomposto"
+		],
+		"explanation": "A ligação direta entre o N e o carbono carbonílico caracteriza amidas."
+	},
+	{
+		"id": 58,
+		"level": "facil",
+		"prompt": "Orto, meta e para indicam diferenças em que característica do anel benzênico?",
+		"correct": "Posição relativa dos substituintes",
+		"options": [
+			"Posição relativa dos substituintes",
+			"Quantidade de carbonos do benzeno",
+			"Número de hidrogênios da fórmula",
+			"Presença obrigatória de carbono quiral"
+		],
+		"explanation": "Os substituintes podem ocupar posições 1,2; 1,3; ou 1,4."
+	},
+	{
+		"id": 59,
+		"level": "medio",
+		"prompt": "A presença de oxigênio em dois isômeros garante metameria?",
+		"correct": "Não; é preciso comparar a distribuição dos grupos e a função",
+		"options": [
+			"Não; é preciso comparar a distribuição dos grupos e a função",
+			"Sim, qualquer oxigênio garante metameria",
+			"Sim, desde que exista OH",
+			"Não, porque oxigênio impede isomeria"
+		],
+		"explanation": "Dois álcoois com OH em posições diferentes podem ser isômeros de posição."
+	},
+	{
+		"id": 60,
+		"level": "dificil",
+		"prompt": "Qual par exemplifica tautomeria ceto-enólica?",
+		"correct": "CH₃COCH₃ e CH₂=C(OH)CH₃",
+		"options": [
+			"CH₃COCH₃ e CH₂=C(OH)CH₃",
+			"CH₃CH₂OH e CH₃OCH₃",
+			"CH₃CH₂CH₃ e CH₂=CHCH₃",
+			"CH₃CH₂CH₂CH₃ e CH₃CH(CH₃)CH₃"
+		],
+		"explanation": "A propanona e sua forma enólica interconvertem-se em equilíbrio."
+	},
+	{
+		"id": 61,
+		"level": "facil",
+		"prompt": "No cis-1,2-dicloroeteno, os dois Cl estão:",
+		"correct": "Do mesmo lado da dupla",
+		"options": [
+			"Do mesmo lado da dupla",
+			"Em lados opostos",
+			"Ligados ao mesmo carbono",
+			"Sem ligação com carbono"
+		],
+		"explanation": "Os grupos de referência ficam do mesmo lado."
+	},
+	{
+		"id": 62,
+		"level": "medio",
+		"prompt": "Qual composto não permite cis/trans na dupla?",
+		"correct": "CH₂=CCl₂",
+		"options": [
+			"CH₂=CCl₂",
+			"CHCl=CHCl",
+			"CH₃CH=CHCH₃",
+			"CH₃CH=CHCH₂CH₃"
+		],
+		"explanation": "No primeiro, os dois substituintes de cada carbono são iguais."
+	},
+	{
+		"id": 63,
+		"level": "dificil",
+		"prompt": "Em um ciclo, duas metilas representadas por cunhas cheias indicam:",
+		"correct": "Mesma face, configuração cis",
+		"options": [
+			"Mesma face, configuração cis",
+			"Faces opostas, configuração trans",
+			"Uma ligação tripla",
+			"Isomeria de função"
+		],
+		"explanation": "As cunhas indicam a orientação espacial relativa."
+	},
+	{
+		"id": 64,
+		"level": "facil",
+		"prompt": "Como se chama a forma que desvia a luz polarizada para a direita?",
+		"correct": "Dextrógira",
+		"options": [
+			"Dextrógira",
+			"Levógira",
+			"Racêmica",
+			"Meso"
+		],
+		"explanation": "Dextrógira é representada pelo sinal (+)."
+	},
+	{
+		"id": 65,
+		"level": "medio",
+		"prompt": "Qual é a rotação líquida de uma mistura racêmica?",
+		"correct": "Nula",
+		"options": [
+			"Nula",
+			"Sempre positiva",
+			"Sempre negativa",
+			"Duas vezes maior"
+		],
+		"explanation": "As rotações opostas se compensam em quantidades iguais."
+	},
+	{
+		"id": 66,
+		"level": "dificil",
+		"prompt": "Para dois centros quirais independentes, sem simetria redutora, qual é o número máximo de estereoisômeros?",
+		"correct": "4",
+		"options": [
+			"4",
+			"2",
+			"8",
+			"16"
+		],
+		"explanation": "O limite é 2² = 4; a simetria pode reduzir esse número em outros casos."
 	}
 ]
