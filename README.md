@@ -21,3 +21,11 @@ GitHub Pages: em Settings > Pages, selecione GitHub Actions como fonte e execute
 Vercel: importe o repositório, selecione Vite, use `npm run build` e a pasta `dist`. O build padrão usa a raiz do domínio; o workflow do Pages usa a subpasta do repositório.
 
 As funcionalidades do quiz serão definidas posteriormente.
+
+## Autoria e uso educativo
+
+Projeto escolar do 3º ano do ensino médio, ECIT Manoel Lisboa de Moura, 2026.
+
+Desenvolvido por Caio Guilherme Freitas dos Santos e Ana Júlia Ramos dos Santos.
+
+Os materiais originais são disponibilizados para fins educativos e não comerciais, com atribuição. Materiais de terceiros mantêm os respectivos direitos e condições de uso. As referências e os créditos dos materiais podem ser consultados na página `#fontes` da aplicação.
