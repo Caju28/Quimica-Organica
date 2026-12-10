@@ -71,7 +71,7 @@ export const lessons = [
 			"Fórmulas",
 			"Geometria"
 		],
-		"video": "9LIrh4UFSV0",
+		"video": "Os6sgKTIV-0",
 		"source": "https://brasilescola.uol.com.br/quimica/quimica-organica.htm",
 		"nodes": [
 			{
@@ -190,7 +190,7 @@ export const lessons = [
 			"Heteroátomos",
 			"Carbonos"
 		],
-		"video": "Wyn7a8x5Lxk",
+		"video": "Qx6SnRopERE",
 		"source": "https://brasilescola.uol.com.br/quimica/classificacao-das-cadeias-carbonicas-tipos-ligacao.htm",
 		"nodes": [
 			{
@@ -301,7 +301,7 @@ export const lessons = [
 			"Sufixo",
 			"Numeração"
 		],
-		"video": "xaUvImkJVaQ",
+		"video": "XDCV1tqBOgU",
 		"source": "https://brasilescola.uol.com.br/quimica/identificacao-das-funcoes-organicas.htm",
 		"nodes": [
 			{
@@ -440,7 +440,7 @@ export const lessons = [
 			"Halogenadas",
 			"Grupo funcional"
 		],
-		"video": "fxowiXQNP1E",
+		"video": "_ihebP_SmbM",
 		"source": "https://brasilescola.uol.com.br/quimica/funcoes-organicas.htm",
 		"nodes": [
 			{
@@ -692,7 +692,7 @@ export const lessons = [
 			"Cis",
 			"Trans"
 		],
-		"video": "wjMbsrisOzo",
+		"video": "JicqrLWfHmM",
 		"source": "https://brasilescola.uol.com.br/quimica/quimica-organica.htm",
 		"nodes": [
 			{

@@ -58,17 +58,16 @@ function Video({ id }: { id: string }) {
 	const [playing, setPlaying] = useState(false)
 	const [failed, setFailed] = useState(false)
 	return <section className="panel video"><p className="eyebrow">APRENDA TAMBÉM EM VÍDEO</p><h2>Videoaula complementar</h2><p>Carregue o player do YouTube apenas quando desejar assistir.</p>
-		{playing ? <iframe title="Videoaula de química orgânica" src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1`} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen loading="lazy" referrerPolicy="strict-origin-when-cross-origin" /> : <button className="video-thumb" onClick={()=>setPlaying(true)} aria-label="Reproduzir videoaula do YouTube">{!failed && <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} loading="lazy" alt="" onError={()=>setFailed(true)} />}<span className="play-circle" aria-hidden="true">▶</span><span className="video-caption">Assistir à videoaula</span></button>}
+		{playing ? <iframe title="Videoaula de química orgânica" src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&hl=pt-BR&cc_lang_pref=pt`} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen loading="lazy" referrerPolicy="strict-origin-when-cross-origin" /> : <button className="video-thumb" onClick={()=>setPlaying(true)} aria-label="Reproduzir videoaula do YouTube">{!failed && <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} loading="lazy" alt="" onError={()=>setFailed(true)} />}<span className="play-circle" aria-hidden="true">▶</span><span className="video-caption">Assistir à videoaula</span></button>}
 		<a className="text-link" href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noreferrer">Assistir no YouTube ↗</a>
 	</section>
 }
 function VisualFigure({item}:{item:StudyVisual}) {
-	const [failed,setFailed]=useState(false)
-	const source=item.source || "https://commons.wikimedia.org/wiki/File:"+encodeURIComponent(item.file.replaceAll(" ","_"))
-	return <figure className="study-figure"><h3>{item.title}</h3><a className="study-image" href={source} target="_blank" rel="noreferrer" aria-label={"Abrir imagem original: "+item.title}>{failed?<span>Imagem indisponível no momento. Abra a fonte para consultar.</span>:<img src={item.url} alt={item.caption} loading="lazy" decoding="async" onError={()=>setFailed(true)}/>}</a><figcaption><p>{item.caption}</p><small>Fonte: <a href={source} target="_blank" rel="noreferrer">{item.publisher || "Wikimedia Commons"} — {item.author} ↗</a> · {item.licenseUrl?<a href={item.licenseUrl} target="_blank" rel="noreferrer">{item.license}</a>:item.license} · imagem sem alterações</small></figcaption></figure>
+	const url=import.meta.env.BASE_URL+item.file
+	return <figure className="study-figure"><h3>{item.title}</h3><a className="study-image" href={url} target="_blank" rel="noreferrer" aria-label={"Ampliar mapa: "+item.title}><img src={url} alt={item.caption} loading="lazy" decoding="async"/></a><figcaption><p>{item.caption}</p><small>{item.author} · <a href={item.source} target="_blank" rel="noreferrer">Referência de estudo ↗</a> · <a href={url} target="_blank" rel="noreferrer">Abrir imagem em tamanho original ↗</a></small></figcaption></figure>
 }
 function StudyGallery({lesson}:{lesson:Lesson}) {
-	return <section className="panel study-gallery"><p className="eyebrow">REVISÃO VISUAL</p><h2>Mapas e ilustrações de estudo</h2><p className="muted">Compare as estruturas e consulte os materiais selecionados. Clique na imagem para abrir a fonte em tamanho original.</p><div className="study-gallery-grid">{(visuals[lesson.id]||[]).map(item=><VisualFigure key={item.file} item={item}/>)}</div><div className="map-resources"><h3>Mais mapas mentais em português</h3><p>Consulte os mapas diretamente nas páginas dos editores.</p>{(mapLinks[lesson.id]||[]).map(item=><a className="resource-link" key={item.title} href={item.url} target="_blank" rel="noreferrer"><strong>{item.title} ↗</strong><small>{item.source}</small></a>)}</div></section>
+	return <section className="panel study-gallery"><p className="eyebrow">REVISÃO VISUAL</p><h2>Mapas e ilustrações de estudo</h2><p className="muted">Compare as estruturas e consulte os materiais selecionados. Clique na imagem para ampliá-la. Os mapas locais são originais; os mapas de terceiros podem ser consultados nos links abaixo.</p><div className="study-gallery-grid">{(visuals[lesson.id]||[]).map(item=><VisualFigure key={item.file} item={item}/>)}</div><div className="map-resources"><h3>Mapas mentais de fontes brasileiras</h3><p>Consulte os materiais originais nas páginas dos respectivos autores e editores.</p>{(mapLinks[lesson.id]||[]).map(item=><a className="resource-link" key={item.title} href={item.url} target="_blank" rel="noreferrer"><strong>{item.title} ↗</strong><small>{item.source}</small></a>)}</div></section>
 }
 function MiniQuiz({lesson}:{lesson:Lesson}) {
 	const [round,setRound]=useState(()=>questions.filter(q=>(lesson.miniIds as readonly number[]).includes(q.id)).map(q=>({...q,options:shuffle(q.options)})))
@@ -92,7 +91,7 @@ function LessonPage({ lesson, completed, mark }: { lesson: Lesson; completed: bo
 			<section className="panel"><p className="eyebrow">EXEMPLO RESOLVIDO</p><h2>Aplicando o conhecimento</h2><p>{lesson.example}</p></section>
 			<section className="panel daily lesson-cotidiano"><p className="eyebrow">QUÍMICA NO COTIDIANO</p><p>{lesson.daily}</p></section>
 			{lesson.video && <Video key={lesson.video} id={lesson.video}/>}
-			<p className="source">Leitura complementar: <a href={lesson.source} target="_blank" rel="noreferrer">Brasil Escola ↗</a></p>
+			<p className="source">Leitura complementar: <a href={lesson.source} target="_blank" rel="noreferrer">Material de referência ↗</a></p>
 			<MiniQuiz key={lesson.id} lesson={lesson}/><div className="lesson-actions"><button className="btn secondary" onClick={mark}>{completed?"✓ Aula concluída":"Marcar como concluída"}</button><a className="btn primary" href={index<lessons.length-1?`#aula/${lessons[index+1].id}`:"#quiz"}>{index<lessons.length-1?"Próxima aula →":"Testar conhecimento →"}</a></div>
 		</article>
 	</div>
