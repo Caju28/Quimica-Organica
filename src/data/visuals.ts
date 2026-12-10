@@ -1,4 +1,4 @@
-export type StudyVisual = { file: string; url: string; title: string; caption: string; author: string; license: string; licenseUrl?: string }
+export type StudyVisual = { file: string; url: string; title: string; caption: string; author: string; license: string; licenseUrl?: string; source?: string; publisher?: string }
 const base = "https://upload.wikimedia.org/wikipedia/commons/"
 const cc4 = "https://creativecommons.org/licenses/by-sa/4.0/"
 const cc3 = "https://creativecommons.org/licenses/by-sa/3.0/"
@@ -24,8 +24,26 @@ export const mapLinks: Record<string, {title:string;url:string;source:string}[]>
 	introducao:[{title:"Ligações sigma e pi e hibridização do carbono",url:"https://www.projetoagathaedu.com.br/app/mapas-mentais/mapas-mentais-quimica.php",source:"Agatha Edu — seção Hidrocarbonetos"}],
 	cadeias:[{title:"Classificação das cadeias carbônicas",url:"https://www.projetoagathaedu.com.br/app/mapas-mentais/mapas-mentais-quimica.php",source:"Agatha Edu — seção Hidrocarbonetos"}],
 	hidrocarbonetos:[{title:"Nomenclatura de hidrocarbonetos",url:"https://www.projetoagathaedu.com.br/app/mapas-mentais/mapas-mentais-quimica.php",source:"Agatha Edu — seção Hidrocarbonetos"}],
-	funcoes:[{title:"Mapas mentais de funções oxigenadas e nitrogenadas",url:"https://www.projetoagathaedu.com.br/app/mapas-mentais/mapas-mentais-quimica.php",source:"Agatha Edu — seção Funções Orgânicas"},{title:"Resumo visual de funções e nomenclatura",url:"https://mentalmapsbrasil.com.br/quimica/compostos-organicos-mapas-mentais-quimica/",source:"Mental Maps Brasil"}],
+	funcoes:[{title:"Mapas mentais de funções oxigenadas e nitrogenadas",url:"https://projetoagathaedu.com.br/app/mapas-mentais-de-quimica/funcoes-organicas.php",source:"Agatha Edu — seção Funções Orgânicas"},{title:"Resumo visual de funções e nomenclatura",url:"https://mentalmapsbrasil.com.br/quimica/compostos-organicos-mapas-mentais-quimica/",source:"Mental Maps Brasil"}],
 	isomeria:[{title:"Mapa mental de isomeria plana",url:"https://mentalmapsbrasil.com.br/quimica/isomeria-mapas-mentais-quimica/",source:"Mental Maps Brasil"}],
 	geometrica:[{title:"Isomeria espacial: geométrica e óptica",url:"https://www.projetoagathaedu.com.br/app/mapas-mentais/mapas-mentais-quimica.php",source:"Agatha Edu — seção Isomeria"}],
 	quiralidade:[{title:"Isomeria espacial e atividade óptica",url:"https://www.projetoagathaedu.com.br/app/mapas-mentais/mapas-mentais-quimica.php",source:"Agatha Edu — seção Isomeria"}],
 }
+
+const ciLicense = "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+const ciFunctions: StudyVisual = {
+	file:"compound-functional-groups",url:"https://i0.wp.com/www.compoundchem.com/wp-content/uploads/2014/01/Organic-Functional-Groups-2016.png?resize=700%2C495&ssl=1",
+	source:"https://www.compoundchem.com/2014/01/24/functional-groups-in-organic-compounds/",publisher:"Compound Interest",
+	title:"Infográfico: principais grupos funcionais",caption:"Quadro comparativo original em inglês. Concentre-se em alcohol (álcool), ether (éter), aldehyde (aldeído), ketone (cetona), carboxylic acid (ácido carboxílico), ester (éster), amide (amida), amine (amina), nitrile (nitrila) e haloalkane (haleto). Os outros grupos são complementares.",
+	author:"Andy Brunning",license:"CC BY-NC-ND 4.0",licenseUrl:ciLicense,
+}
+const ciIsomerism: StudyVisual = {
+	file:"compound-isomerism",url:"https://i0.wp.com/www.compoundchem.com/wp-content/uploads/2014/05/A-Guide-to-Types-of-Organic-Isomerism.png?resize=700%2C495&ssl=1",
+	source:"https://www.compoundchem.com/2014/05/22/typesofisomerism/",publisher:"Compound Interest",
+	title:"Infográfico: tipos de isomeria orgânica",caption:"Resumo visual original em inglês, com fórmulas estruturais. Chain = cadeia; position = posição; functional = função; geometric = geométrica; optical = óptica. Para esta etapa, basta entender as diferenças básicas indicadas na aula.",
+	author:"Andy Brunning",license:"CC BY-NC-ND 4.0",licenseUrl:ciLicense,
+}
+visuals.funcoes.unshift(ciFunctions)
+visuals.isomeria.unshift(ciIsomerism)
+visuals.geometrica.push(ciIsomerism)
+visuals.quiralidade.push(ciIsomerism)
