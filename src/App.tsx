@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react"
 import { lessons, type Lesson } from "./data/lessons"
 import { questions, type Difficulty, type Question } from "./data/questions"
 import "./index.css"
+import { visuals, mapLinks, type StudyVisual } from "./data/visuals"
 
 type Theme = "system" | "light" | "dark"
 type Mode = Difficulty | "misto"
@@ -61,18 +62,13 @@ function Video({ id }: { id: string }) {
 		<a className="text-link" href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noreferrer">Assistir no YouTube ↗</a>
 	</section>
 }
-function FunctionalSketch({ name, formula }: {name:string; formula:string}) {
-	const carbonyl = ["Aldeído","Cetona","Ácido carboxílico","Éster","Amida"].includes(name)
-	const end:Record<string,string> = {"Aldeído":"H","Cetona":"R′","Ácido carboxílico":"OH","Éster":"O–R′","Amida":"NH₂"}
-	if(carbonyl) return <svg viewBox="0 0 180 77" role="img" aria-label={formula}><g fill="none" stroke="currentColor" strokeWidth="2"><path d="M35 52H75 M101 52H137 M86 39V23 M93 39V23"/></g><g fill="currentColor" fontSize="17" textAnchor="middle"><text x="23" y="58">R</text><text x="89" y="58">C</text></g><g fill="var(--diagram-ink)" fontSize="17" fontWeight="700" textAnchor="middle"><text x="89" y="19">O</text><text x="153" y="58">{end[name]}</text></g></svg>
-	if(name==="Fenol") return <svg viewBox="0 0 180 77" role="img" aria-label="Anel aromático ligado a OH"><g stroke="currentColor" strokeWidth="2" fill="none"><path d="M50 8L78 23V54L50 69L22 54V23Z M78 23L117 10"/><circle cx="50" cy="38" r="18"/></g><text x="119" y="17" fill="var(--diagram-ink)" fontWeight="700" fontSize="17">OH</text></svg>
-	return <div className="map-formula">{formula}</div>
+function VisualFigure({item}:{item:StudyVisual}) {
+	const [failed,setFailed]=useState(false)
+	const source="https://commons.wikimedia.org/wiki/File:"+encodeURIComponent(item.file.replaceAll(" ","_"))
+	return <figure className="study-figure"><h3>{item.title}</h3><a className="study-image" href={source} target="_blank" rel="noreferrer" aria-label={"Abrir imagem original: "+item.title}>{failed?<span>Imagem indisponível no momento. Abra a fonte para consultar.</span>:<img src={item.url} alt={item.caption} loading="lazy" decoding="async" onError={()=>setFailed(true)}/>}</a><figcaption><p>{item.caption}</p><small>Fonte: <a href={source} target="_blank" rel="noreferrer">Wikimedia Commons — {item.author} ↗</a> · {item.licenseUrl?<a href={item.licenseUrl} target="_blank" rel="noreferrer">{item.license}</a>:item.license} · imagem sem alterações</small></figcaption></figure>
 }
-function MindMap({lesson}:{lesson:Lesson}) {
-	return <section className="panel infographic"><p className="eyebrow">REVISÃO VISUAL</p><h2>Mapa mental</h2><p className="muted">Conecte as ideias principais e compare estruturas e exemplos.</p><div className={`mind-board ${lesson.id==="funcoes"?"functions-board":""}`}>
-		<div className="mind-hub"><span>MÓDULO {lesson.number}</span><strong>{lesson.title}</strong><Molecule kind={lesson.id}/></div>
-		{lesson.nodes.map((n,i)=><article key={n.title} className={`mind-node tone-${i%4}`}><h3>{n.title}</h3>{lesson.id==="funcoes"?<FunctionalSketch name={n.title} formula={n.formula}/>:<div className="map-formula">{n.formula}</div>}<p className="map-example">{n.example}</p><p>{n.detail}</p></article>)}
-	</div><p className="diagram-note">Esquemas originais · R representa um grupo carbônico quando utilizado.</p></section>
+function StudyGallery({lesson}:{lesson:Lesson}) {
+	return <section className="panel study-gallery"><p className="eyebrow">REVISÃO VISUAL</p><h2>Mapas e ilustrações de estudo</h2><p className="muted">Compare as estruturas e consulte os materiais selecionados. Clique na imagem para abrir a fonte em tamanho original.</p><div className="study-gallery-grid">{(visuals[lesson.id]||[]).map(item=><VisualFigure key={item.file} item={item}/>)}</div><div className="map-resources"><h3>Mais mapas mentais em português</h3><p>Consulte os mapas diretamente nas páginas dos editores.</p>{(mapLinks[lesson.id]||[]).map(item=><a className="resource-link" key={item.title} href={item.url} target="_blank" rel="noreferrer"><strong>{item.title} ↗</strong><small>{item.source}</small></a>)}</div></section>
 }
 function MiniQuiz({lesson}:{lesson:Lesson}) {
 	const [round,setRound]=useState(()=>questions.filter(q=>(lesson.miniIds as readonly number[]).includes(q.id)).map(q=>({...q,options:shuffle(q.options)})))
@@ -90,11 +86,11 @@ function LessonPage({ lesson, completed, mark }: { lesson: Lesson; completed: bo
 		<aside className="lesson-sidebar"><a className="text-link" href="#aulas">← Todas as aulas</a><p className="eyebrow">TRILHA DE APRENDIZAGEM</p><nav aria-label="Módulos">{lessons.map(l=><a key={l.id} href={`#aula/${l.id}`} aria-current={l.id===lesson.id?"page":undefined}><span>{l.number}</span>{l.title}</a>)}</nav></aside>
 		<article className="lesson-content">
 			<div className="lesson-head"><p className="eyebrow">MÓDULO {lesson.number} / {lessons.length}</p><h1>{lesson.title}</h1><p className="lead">{lesson.description}</p></div>
-			<figure className="panel illustration"><Molecule kind={lesson.id}/><figcaption>Representação esquemática · {lesson.concept}</figcaption></figure>
+			<figure className="panel illustration"><Molecule kind={lesson.id}/><figcaption>Representação esquemática · {lesson.concept}</figcaption></figure><div className="lesson-overview"><p className="eyebrow">NESTA AULA</p><div>{lesson.sections.map((s,i)=><span key={s.heading}><b>{String(i+1).padStart(2,"0")}</b> {s.heading}</span>)}</div></div>
 			{lesson.sections.map((s,i)=><section className="lesson-section" key={s.heading}><h2><span className="section-no">{String(i+1).padStart(2,"0")}</span> {s.heading}</h2><p>{s.body}</p><p className="section-detail">{s.detail}</p>{s.formula && <div className="formula">{s.formula}</div>}<div className="worked-example"><strong>Exemplo e interpretação</strong><p>{s.worked}</p></div></section>)}
-			<MindMap lesson={lesson}/>
+			<StudyGallery lesson={lesson}/>
 			<section className="panel"><p className="eyebrow">EXEMPLO RESOLVIDO</p><h2>Aplicando o conhecimento</h2><p>{lesson.example}</p></section>
-			<section className="panel daily"><p className="eyebrow">QUÍMICA NO COTIDIANO</p><p>{lesson.daily}</p></section>
+			<section className="panel daily lesson-cotidiano"><p className="eyebrow">QUÍMICA NO COTIDIANO</p><p>{lesson.daily}</p></section>
 			{lesson.video && <Video key={lesson.video} id={lesson.video}/>}
 			<p className="source">Leitura complementar: <a href={lesson.source} target="_blank" rel="noreferrer">Brasil Escola ↗</a></p>
 			<MiniQuiz key={lesson.id} lesson={lesson}/><div className="lesson-actions"><button className="btn secondary" onClick={mark}>{completed?"✓ Aula concluída":"Marcar como concluída"}</button><a className="btn primary" href={index<lessons.length-1?`#aula/${lessons[index+1].id}`:"#quiz"}>{index<lessons.length-1?"Próxima aula →":"Testar conhecimento →"}</a></div>
