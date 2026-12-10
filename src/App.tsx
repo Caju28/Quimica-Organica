@@ -55,10 +55,34 @@ function Molecule({ kind }: { kind: string }) {
 }
 function Video({ id }: { id: string }) {
 	const [playing, setPlaying] = useState(false)
-	return <section className="panel video"><h2>Videoaula complementar</h2><p>Reforce o conteúdo com uma explicação de outro professor.</p>
-		{playing ? <iframe title="Videoaula de química orgânica" src={`https://www.youtube-nocookie.com/embed/${id}`} allowFullScreen loading="lazy" referrerPolicy="strict-origin-when-cross-origin" /> : <button className="video-cover" onClick={()=>setPlaying(true)}><span aria-hidden="true">▶</span> Carregar vídeo do YouTube</button>}
+	const [failed, setFailed] = useState(false)
+	return <section className="panel video"><p className="eyebrow">APRENDA TAMBÉM EM VÍDEO</p><h2>Videoaula complementar</h2><p>Carregue o player do YouTube apenas quando desejar assistir.</p>
+		{playing ? <iframe title="Videoaula de química orgânica" src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1`} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen loading="lazy" referrerPolicy="strict-origin-when-cross-origin" /> : <button className="video-thumb" onClick={()=>setPlaying(true)} aria-label="Reproduzir videoaula do YouTube">{!failed && <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} loading="lazy" alt="" onError={()=>setFailed(true)} />}<span className="play-circle" aria-hidden="true">▶</span><span className="video-caption">Assistir à videoaula</span></button>}
 		<a className="text-link" href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noreferrer">Assistir no YouTube ↗</a>
 	</section>
+}
+function FunctionalSketch({ name, formula }: {name:string; formula:string}) {
+	const carbonyl = ["Aldeído","Cetona","Ácido carboxílico","Éster","Amida"].includes(name)
+	const end:Record<string,string> = {"Aldeído":"H","Cetona":"R′","Ácido carboxílico":"OH","Éster":"O–R′","Amida":"NH₂"}
+	if(carbonyl) return <svg viewBox="0 0 180 77" role="img" aria-label={formula}><g fill="none" stroke="currentColor" strokeWidth="2"><path d="M35 52H75 M101 52H137 M86 39V23 M93 39V23"/></g><g fill="currentColor" fontSize="17" textAnchor="middle"><text x="23" y="58">R</text><text x="89" y="58">C</text></g><g fill="var(--diagram-ink)" fontSize="17" fontWeight="700" textAnchor="middle"><text x="89" y="19">O</text><text x="153" y="58">{end[name]}</text></g></svg>
+	if(name==="Fenol") return <svg viewBox="0 0 180 77" role="img" aria-label="Anel aromático ligado a OH"><g stroke="currentColor" strokeWidth="2" fill="none"><path d="M50 8L78 23V54L50 69L22 54V23Z M78 23L117 10"/><circle cx="50" cy="38" r="18"/></g><text x="119" y="17" fill="var(--diagram-ink)" fontWeight="700" fontSize="17">OH</text></svg>
+	return <div className="map-formula">{formula}</div>
+}
+function MindMap({lesson}:{lesson:Lesson}) {
+	return <section className="panel infographic"><p className="eyebrow">REVISÃO VISUAL</p><h2>Mapa mental</h2><p className="muted">Conecte as ideias principais e compare estruturas e exemplos.</p><div className={`mind-board ${lesson.id==="funcoes"?"functions-board":""}`}>
+		<div className="mind-hub"><span>MÓDULO {lesson.number}</span><strong>{lesson.title}</strong><Molecule kind={lesson.id}/></div>
+		{lesson.nodes.map((n,i)=><article key={n.title} className={`mind-node tone-${i%4}`}><h3>{n.title}</h3>{lesson.id==="funcoes"?<FunctionalSketch name={n.title} formula={n.formula}/>:<div className="map-formula">{n.formula}</div>}<p className="map-example">{n.example}</p><p>{n.detail}</p></article>)}
+	</div><p className="diagram-note">Esquemas originais · R representa um grupo carbônico quando utilizado.</p></section>
+}
+function MiniQuiz({lesson}:{lesson:Lesson}) {
+	const [round,setRound]=useState(()=>questions.filter(q=>(lesson.miniIds as readonly number[]).includes(q.id)).map(q=>({...q,options:shuffle(q.options)})))
+	const [answers,setAnswers]=useState<Record<number,string>>({})
+	const score=round.filter(q=>answers[q.id]===q.correct).length
+	const total=Object.keys(answers).length
+	return <section className="panel mini-quiz"><p className="eyebrow">TESTE DE FIXAÇÃO</p><h2>Mini quiz da aula</h2><p>Responda às {round.length} questões para verificar o que aprendeu.</p><div className="mini-progress" role="status">{total} de {round.length} respondidas · {score} acertos</div>
+	{round.map((q,i)=><article key={q.id} className="mini-question"><h3>{i+1}. {q.prompt}</h3><div className="options">{q.options.map((option,j)=><button key={option} className={`option ${answers[q.id]&&option===q.correct?"right":""} ${answers[q.id]===option&&option!==q.correct?"wrong":""}`} disabled={!!answers[q.id]} onClick={()=>setAnswers(a=>({...a,[q.id]:option}))}><span className="letter">{String.fromCharCode(65+j)}</span><span>{option}</span>{answers[q.id]&&option===q.correct&&<span aria-label="Correta">✓</span>}{answers[q.id]===option&&option!==q.correct&&<span aria-label="Incorreta">✕</span>}</button>)}</div>{answers[q.id]&&<p className="feedback" role="status"><strong>{answers[q.id]===q.correct?"Correta! ":"Incorreta. "}</strong>{q.explanation}</p>}</article>)}
+	{total===round.length&&<div className="feedback" role="status"><strong>Resultado: {score}/{round.length}</strong><p>Nota: {(score/round.length*10).toFixed(1).replace(".",",")}/10</p></div>}
+	<button className="btn secondary" onClick={()=>{setAnswers({});setRound(r=>shuffle(r).map(q=>({...q,options:shuffle(q.options)})))}}>Refazer mini quiz</button></section>
 }
 function LessonPage({ lesson, completed, mark }: { lesson: Lesson; completed: boolean; mark: () => void }) {
 	const index = lessons.findIndex(l=>l.id===lesson.id)
@@ -67,13 +91,13 @@ function LessonPage({ lesson, completed, mark }: { lesson: Lesson; completed: bo
 		<article className="lesson-content">
 			<div className="lesson-head"><p className="eyebrow">MÓDULO {lesson.number} / {lessons.length}</p><h1>{lesson.title}</h1><p className="lead">{lesson.description}</p></div>
 			<figure className="panel illustration"><Molecule kind={lesson.id}/><figcaption>Representação esquemática · {lesson.concept}</figcaption></figure>
-			{lesson.sections.map((s,i)=><section className="lesson-section" key={s.heading}><h2><span className="section-no">{String(i+1).padStart(2,"0")}</span> {s.heading}</h2><p>{s.body}</p>{s.formula && <div className="formula">{s.formula}</div>}</section>)}
-			<section className="panel map"><h2>Mapa mental</h2><div className="map-center">{lesson.concept}</div><div className="map-branches">{lesson.map.map(item=><span key={item}>{item}</span>)}</div></section>
+			{lesson.sections.map((s,i)=><section className="lesson-section" key={s.heading}><h2><span className="section-no">{String(i+1).padStart(2,"0")}</span> {s.heading}</h2><p>{s.body}</p><p className="section-detail">{s.detail}</p>{s.formula && <div className="formula">{s.formula}</div>}<div className="worked-example"><strong>Exemplo e interpretação</strong><p>{s.worked}</p></div></section>)}
+			<MindMap lesson={lesson}/>
 			<section className="panel"><p className="eyebrow">EXEMPLO RESOLVIDO</p><h2>Aplicando o conhecimento</h2><p>{lesson.example}</p></section>
 			<section className="panel daily"><p className="eyebrow">QUÍMICA NO COTIDIANO</p><p>{lesson.daily}</p></section>
 			{lesson.video && <Video key={lesson.video} id={lesson.video}/>}
 			<p className="source">Leitura complementar: <a href={lesson.source} target="_blank" rel="noreferrer">Brasil Escola ↗</a></p>
-			<div className="lesson-actions"><button className="btn secondary" onClick={mark}>{completed?"✓ Aula concluída":"Marcar como concluída"}</button><a className="btn primary" href={index<lessons.length-1?`#aula/${lessons[index+1].id}`:"#quiz"}>{index<lessons.length-1?"Próxima aula →":"Testar conhecimento →"}</a></div>
+			<MiniQuiz key={lesson.id} lesson={lesson}/><div className="lesson-actions"><button className="btn secondary" onClick={mark}>{completed?"✓ Aula concluída":"Marcar como concluída"}</button><a className="btn primary" href={index<lessons.length-1?`#aula/${lessons[index+1].id}`:"#quiz"}>{index<lessons.length-1?"Próxima aula →":"Testar conhecimento →"}</a></div>
 		</article>
 	</div>
 }
